@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <title>Random Passowrd Generator Project</title>
+    <style>
+  body{
+    background:#0f172a;
+    color:#e2e8f0;
+    font-family:system-ui, sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction: column;
+    min-height:100vh;
+    margin:0;
+}
+h1 {
+    font-family:'Space Grotesk', sans-serif;
+    font-size:42px;
+    font-weight:700;
+    text-align:center;
+    margin-bottom:30px;
+    letter-spacing:1px;
+    background:linear-gradient(90deg,#38bdf8,#22c55e);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 6px 25px rgba(56,189,248,0.25);
+}
+
+.container{
+    max-width:720px;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    padding:3rem 3.5rem;
+    border-radius:18px;
+    background:#020617;
+    border:1px solid #1e293b;
+    box-shadow:0 20px 50px rgba(0,0,0,0.45);
+}
+
+input{
+    background:#020617;
+    color:#e2e8f0;
+    border:1px solid #334155;
+    padding:12px 16px;
+    width:40%;
+    border-radius:10px;
+    outline:none;
+    transition:0.2s;
+    font-size:15px;
+}
+
+input:focus{
+    border-color:#38bdf8;
+    box-shadow:0 0 0 2px rgba(56,189,248,0.35);
+}
+
+button{
+    background:#38bdf8;
+    border:none;
+    padding:12px 18px;
+    border-radius:10px;
+    color:white;
+    cursor:pointer;
+    font-weight:600;
+    letter-spacing:0.3px;
+    transition:0.2s;
+}
+
+button:hover{
+    background:#0ea5e9;
+    transform:translateY(-1px);
+    box-shadow:0 10px 20px rgba(14,165,233,0.35);
+}
+
+button:active{
+    transform:translateY(0px);
+    box-shadow:none;
+}
+
+#clipBoard{
+    background:#22c55e;
+}
+
+#clipBoard:hover{
+    background:#16a34a;
+    box-shadow:0 10px 20px rgba(34,197,94,0.35);
+}
+
+#msg{
+    margin-left:10px;
+    color:#4ade80;
+    font-weight:600;
+    min-width:70px;
+}
+    </style>
+</head>
+
+<body>
+    <h1>Random password Generator</h1>
+    <div class="container">
+        <input type="text" id="input">
+        <button id="btn">Generate</button>
+        <button id="clipBoard">Copy To clipBoard</button>
+        <p id="msg"></p>
+    </div>
+
+    <script>
+        let btn = document.getElementById('btn')
+
+        btn.addEventListener('click', function () {
+            let input = document.getElementById('input')
+            let character = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_-+={}[]|\\:;'<,>.?/~"
+            let passwordLength = 14
+            let password = ''
+            for (let i = 0; i < passwordLength; i++) {
+                const randomNumber = Math.floor(Math.random() * character.length)
+                password += character.substring(randomNumber, randomNumber + 1)
+            }
+            input.value = password
+
+        })
+
+            let copy = document.getElementById('clipBoard')
+            copy.addEventListener('click', function () {
+                let input = document.getElementById('input')
+                let msg = document.getElementById('msg')
+
+                navigator.clipboard.writeText(input.value);
+                msg.textContent = 'copied'
+                   setTimeout(function () {
+                msg.textContent = ""
+            }, 2000)
+
+            })
+
+
+    </script>
+</body>
+
+</html>
